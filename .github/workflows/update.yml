@@ -1,0 +1,45 @@
+name: update
+on:
+ push:
+  paths: ['.github/workflows/update.yml']
+permissions:
+ contents: write
+jobs:
+ update:
+  runs-on: ubuntu-latest
+  steps:
+  - uses: actions/checkout@v4
+  - run: |
+     cat >/tmp/e.json <<'J'
+     [
+     ["NEWS.md", "4.2", "4.3\n\n* Works with version 9 of the R package meta, which changed its default forest plot layout and its handling of zero events in Mantel-Haenszel analyses. Plots, pooled results and exported R scripts are the same with meta 8 and meta 9.\n* Fixed: leave-one-out and cumulative plots could stop with an error in meta 9.\n\n# trialforest 0.4.2"],
+     ["R/model.R", "g), incr),", "g),\n      if (o$pooling == \"MH\") list(MH.exact = FALSE), incr), # meta 9 changed this default"],
+     ["R/model.R", "d))", "d)))\n}\n\n# Version 9 of meta changed its default plot layout and some defaults. These helpers keep results and plots the same.\nmeta9 <- function() utils::packageVersion(\"meta\") >= \"9.0-0\"\nwith_meta8 <- function(expr) {\n  if (meta9()) {\n    old <- meta::settings.meta(\"meta8\")\n    on.exit(meta::settings.meta(old))\n  }\n  force(expr"],
+     ["R/model.R", "mr <- meta::metareg(m0, stats::as.formula(paste0(\"~ `\", covariate, \"`\")), hakn = info(m)$options$ci == \"HK\"", "hk <- info(m)$options$ci == \"HK\"\n  ci <- if (meta9()) list(method.random.ci = if (hk) \"HK\" else \"classic\") else list(hakn = hk)\n  mr <- do.call(meta::metareg, c(list(m0, stats::as.formula(paste0(\"~ `\", covariate, \"`\"))), ci)"],
+     ["R/export.R", "a)\"", "a)\", 'if (packageVersion(\"meta\") >= \"9.0-0\") settings.meta(\"meta8\")  # keeps this plot style in newer versions'"],
+     ["R/plot.R", "[[2]]", "[[2]], main = \"\""],
+     ["R/plot.R", "f(m, info(m)$d", "with_meta8(f(m, info(m)$d)"],
+     ["R/plot.R", "switch(k", "with_meta8(switch(k"],
+     ["R/plot.R", " num(yr)", " num(yr))\n      # meta 9.0 can stop on p-values below 0.0001 here. This plot does not show them, so they are raised to 0.0001.\n      for (p in intersect(c(\"pval\", \"pval.pooled\"), names(x))) x[[p]] <- pmax(x[[p]], 1e-4"],
+     ["R/plot.R", "leftcols = \"", "main = \"\", leftcols = \""],
+     ["R/plot.R", "e); graphics::title(m$title, cex.main = 1.1) }", "e); graphics::title(m$title, cex.main = 1.1) })"],
+     ["docs/app.js", "ng}\"", "ng}\"${p.pooling === 'MH' ? ', MH.exact = FALSE' : ''}"],
+     ["docs/app.js", "a)'", "a)', 'if (packageVersion(\"meta\") >= \"9.0-0\") settings.meta(\"meta8\")  # keeps this plot style in newer versions'"],
+     ["docs/app.js", "\",'", "\", method.predict = \"V\",'"],
+     ["docs/app.js", "ut = \"", "ut = ${K.layout === 'meta' ? 'if (packageVersion(\"meta\") >= \"9.0-0\") \"meta8\" else \"meta\"' : `\""],
+     ["docs/app.js", ", meta: 'meta'", ""],
+     ["docs/app.js", "t]}", "t]}\"`}, main = \""],
+     ["docs/app.js", "m, so", "m, main = \"\", so"]]
+     J
+     sed -i 's/0\.4\.2/0.4.3/g' DESCRIPTION README.md CITATION.cff inst/CITATION docs/*.js docs/*.html
+     python3 - <<'P'
+     import json
+     for f, old, new in json.load(open('/tmp/e.json')):
+       t = open(f).read()
+       assert t.count(old) == 1, (f, old)
+       open(f, 'w').write(t.replace(old, new))
+     P
+     git config user.name github-actions
+     git config user.email actions@github.com
+     git commit -am 'Version 0.4.3: works the same with meta 8 and meta 9'
+     git push
