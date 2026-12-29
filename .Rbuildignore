@@ -1,0 +1,9 @@
+^LICENSE\.md$
+^CITATION\.cff$
+^docs$
+^tools$
+^\.github$
+^CONTRIBUTING\.md$
+^\.gitignore$
+^.*\.Rcheck$
+^.*\.tar\.gz$
