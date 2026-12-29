@@ -1,3 +1,7 @@
+# trialforest 1.0.0
+
+* First public release. The calculations are the same as in 0.4.3.
+
 # trialforest 0.4.3
 
 * Works with version 9 of the R package meta, which changed its default forest plot layout and its handling of zero events in Mantel-Haenszel analyses. Plots, pooled results and exported R scripts are the same with meta 8 and meta 9.

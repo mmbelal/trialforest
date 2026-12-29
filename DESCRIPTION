@@ -1,6 +1,6 @@
 Package: trialforest
 Title: Consistent, Reproducible Forest Plots and Meta-Analyses
-Version: 0.4.3
+Version: 1.0.0
 Authors@R: c(
     person("Mohamed Mohamed", "Belal", email = "mohamed.abdo1801@alexmed.edu.eg",
         role = c("aut", "cre"), comment = c(ORCID = "0000-0002-8688-0349",

@@ -75,7 +75,7 @@ The web page has its own calculation code (`docs/engine.js`). `tools/` holds the
 
 ## Citation
 
-Belal MM, Mohamed HM. trialforest: consistent, reproducible forest plots and meta-analyses. Version 0.4.3. 2026. https://mmbelal.github.io/trialforest/
+Belal MM, Mohamed HM. trialforest: consistent, reproducible forest plots and meta-analyses. Version 1.0.0. 2026. https://mmbelal.github.io/trialforest/
 
 Please also cite `meta`: Balduzzi S, Rücker G, Schwarzer G. How to perform a meta-analysis with R: a practical tutorial. Evid Based Ment Health. 2019;22:153-160.
 
