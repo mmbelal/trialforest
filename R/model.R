@@ -70,7 +70,7 @@ fit_one <- function(s, o) {
   a <- c(model_args(type, o), list(studlab = quote(study), data = quote(d), sm = o$measure,
     common = o$model != "random", random = o$model != "common",
     method.tau = o$tau, method.random.ci = if (o$ci == "HK") "HK" else "classic",
-    prediction = FALSE, title = s$outcome[1]))
+    method.predict = "V", prediction = FALSE, title = s$outcome[1]))
   if (!is.null(d$pop)) a$subgroup <- quote(pop)
   fun <- a$fun; a$fun <- NULL
   # The number of pooled studies decides whether a prediction interval is shown
@@ -123,7 +123,7 @@ model_args <- function(type, o) {
 meta9 <- function() utils::packageVersion("meta") >= "9.0-0"
 with_meta8 <- function(expr) {
   if (meta9()) {
-    old <- meta::settings.meta("meta8")
+    old <- meta::settings.meta(layout = "meta8")
     on.exit(meta::settings.meta(old))
   }
   force(expr)
