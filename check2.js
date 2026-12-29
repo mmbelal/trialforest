@@ -1,0 +1,15 @@
+const MA=require('../docs/engine.js');globalThis.MA=MA;const MB=require('../docs/engine2.js'),C=JSON.parse(require('fs').readFileSync(__dirname + '/cases2.json'));const bad={},cnt={};let cur;
+const f=(w,a,b,t=1e-3)=>{if(typeof b!=='number')return;const K=cur+' '+w;cnt[cur]=(cnt[cur]||0)+1;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b))))(bad[K]=bad[K]||[]).push([+(+a).toPrecision(6),+b.toPrecision(6)])};
+for(const c of C){cur=c.t;const i=c.i,r=c.r;
+ if(cur=='net'){const g={};i.arms.forEach(a=>{const v=i.sm=='OR'?1/a.e+1/(a.n-a.e):i.sm=='RR'?1/a.e-1/a.n:a.e*(a.n-a.e)/a.n**3,y=i.sm=='OR'?Math.log(a.e/(a.n-a.e)):i.sm=='RR'?Math.log(a.e/a.n):a.e/a.n;(g[a.study]=g[a.study]||[]).push({t:a.t,y,v})});const N=MB.network(Object.entries(g).map(([study,arms])=>({study,arms})),{tau:i.tau,model:i.model});cur='net-'+i.tau+'-'+i.model;
+  r.TE.forEach((q,a)=>q.forEach((x,b)=>{if(a!=b){f('TE',N.est(a,b).mu,x);f('se',N.est(a,b).se,r.se[a][b]);if(r.pil)f('pi',N.est(a,b).pi?N.est(a,b).pi[0]:NaN,r.pil[a][b])}}));f('tau2',N.tau2,r.tau2);f('Q',N.Q,r.Q);f('I2',N.I2,r.I2);r.ps.forEach((x,a)=>f('pscore',N.pscore[a],x));if(N.between){f('Qi',N.between.Q,r.Qi);f('dfi',N.between.df,r.dfi)}
+  r.comp&&r.comp.forEach((x,a)=>{const [p,q]=x.split(':'),z=N.pairs.find(y=>y.a==p&&y.b==q);if(z){if(z.direct)f('dir',z.direct.mu,r.dir[a]);if(z.indirect&&z.prop>0)f('ind',z.indirect.mu,r.ind[a]);if(z.diff)f('pdiff',z.diff.p,r.pd[a]);f('prop',z.prop,r.prop[a])}})}
+ if(cur=='dta'){const d=MB.diagnostic(i.rows);r.m.forEach((x,a)=>{f('m',d.fit.m[a],x,3e-3);f('se',Math.sqrt(d.fit.C[a][a]),r.se[a],3e-3);f('t2',d.fit.S[a][a],r.t2[a],5e-3)});f('deeks',d.deeks.p,r.deeks)}
+ if(cur=='bayes'){const b=MB.bayes(i.y,i.v,{prior:i.prior,scale:i.scale});for(const w of['mu','pred','tau'])['est','lo','hi'].forEach((k,a)=>f(w+k,b[w][k],r[w][a]));f('below',b.below,r.below)}
+ if(cur=='ml'){const m=MB.multilevel(i.rows);f('mu',m.mu,r.mu);f('se',m.se,r.se);f('b',m.between,r.s2[0]);f('w',m.within,r.s2[1]);f('pB',m.testB.p,r.pB);f('pW',m.testW.p,r.pW);f('rse',m.robust.se,r.rse);f('rp',m.robust.p,r.rp);f('Q',m.Q,r.Q)}
+ if(cur=='dose'){const d=MB.doseResponse(i.studies,{shape:i.shape});cur='dose-'+i.shape;[].concat(r.m).forEach((x,a)=>{const s=[].concat(r.se)[a];f('m',d.m[a]/s,x/s,2e-2);f('se',Math.sqrt(d.C[a][a])/s,1,2e-2)});f('Q',d.Q,r.Q)}
+ if(cur=='reg'){const m=MB.metareg(i.y,i.v,i.X,i.hk);if(!m){console.log('regression refused; R kept',r.b.length,'of 3 terms');continue}r.b.forEach((x,a)=>{f('b',m.coef[a].b,x);f('se',m.coef[a].se,r.se[a]);f('p',m.coef[a].p,r.p[a])});f('QM',m.QM,r.QM);f('pQM',m.pQM,r.pQM);f('QE',m.QE,r.QE);f('t2',m.tau2,r.t2)}
+ if(cur=='tf'){const t=MB.trimfill(i.y,i.v,i.left);f('k0',t.k0,r.k0,0);const a=MA.lib.tau2(t.y,t.v,'REML'),w=t.v.map(q=>1/(q+a)),W=w.reduce((x,y)=>x+y,0);f('mu',t.y.reduce((s,q,j)=>s+q*w[j],0)/W,r.mu);f('se',Math.sqrt(1/W),r.se);if(MB.begg)f('begg',MB.begg(i.y,i.v),r.begg)}
+ if(cur=='seq'){MB.boundaries(i.t,.05).forEach((x,a)=>f('b',Math.min(x,8),Math.min(8,r.b[a]),2e-3))}
+}
+console.log(cnt);console.log('mismatches',Object.fromEntries(Object.entries(bad).map(([k,v])=>[k,v.length+' e.g. '+JSON.stringify(v.slice(0,3))])));

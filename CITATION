@@ -1,0 +1,5 @@
+bibentry("Manual",
+  title = "trialforest: consistent, reproducible forest plots and meta-analyses",
+  author = c(person("Mohamed Mohamed", "Belal"), person("Hadir Mustafa", "Mohamed")),
+  year = "2026", note = "Version 0.4.2", url = "https://mmbelal.github.io/trialforest/",
+  header = "To cite trialforest, please use the reference below. Please also cite the 'meta' package, which fits the models: see citation(\"meta\").")

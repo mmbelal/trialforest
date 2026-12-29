@@ -1,0 +1,27 @@
+Package: trialforest
+Title: Consistent, Reproducible Forest Plots and Meta-Analyses
+Version: 0.4.2
+Authors@R: c(
+    person("Mohamed Mohamed", "Belal", email = "mohamed.abdo1801@alexmed.edu.eg",
+        role = c("aut", "cre"), comment = c(ORCID = "0000-0002-8688-0349",
+        affiliation = "Faculty of Medicine, Alexandria University, Alexandria, Egypt")),
+    person("Hadir Mustafa", "Mohamed", role = "aut",
+        comment = c(ORCID = "0009-0007-5201-2993",
+        affiliation = "Faculty of Medicine, Alexandria University, Alexandria, Egypt")))
+Description: Turns one spreadsheet into a complete set of pairwise or
+    single-arm meta-analyses that share a single publication style. Handles
+    event counts, means, incidence rates, reported estimates such as hazard
+    ratios, proportions, correlations and single means. Checks the data before
+    analysis and provides subgroup, leave-one-out, cumulative, small-study and
+    meta-regression analyses, compares results across analysis choices, and
+    exports the R code and a methods paragraph with every figure. Models are
+    fitted with the 'meta' package. Includes a 'shiny' application.
+License: GPL-3
+URL: https://mmbelal.github.io/trialforest/, https://github.com/mmbelal/trialforest
+BugReports: https://github.com/mmbelal/trialforest/issues
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: graphics, grDevices, meta (>= 8.0-0), readxl, shiny, stats, utils, zip
+Suggests: metafor, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

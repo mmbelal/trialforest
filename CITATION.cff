@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and also cite the R package meta."
+title: "trialforest: consistent, reproducible forest plots and meta-analyses"
+type: software
+version: 0.4.2
+date-released: 2026-12-29
+license: GPL-3.0-only
+repository-code: "https://github.com/mmbelal/trialforest"
+url: "https://mmbelal.github.io/trialforest/"
+authors:
+  - family-names: Belal
+    given-names: Mohamed Mohamed
+    affiliation: "Faculty of Medicine, Alexandria University, Alexandria, Egypt"
+    orcid: "https://orcid.org/0000-0002-8688-0349"
+  - family-names: Mohamed
+    given-names: Hadir Mustafa
+    affiliation: "Faculty of Medicine, Alexandria University, Alexandria, Egypt"
+    orcid: "https://orcid.org/0009-0007-5201-2993"
+keywords: [meta-analysis, forest plot, systematic review, clinical trials, R]

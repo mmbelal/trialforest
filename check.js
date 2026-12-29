@@ -1,0 +1,8 @@
+const MA=require('../docs/engine.js'),C=JSON.parse(require('fs').readFileSync(__dirname + '/cases.json'));const bad={};let n=0;
+const f=(c,w,a,b,tol)=>{ if(b==null||(typeof b!=='number'))return; n++; const d=Math.abs(a-b); if(!(d<=tol*Math.max(1,Math.abs(b)))) {const key=[c.type,c.o.measure,c.o.model,c.o.model=='common'?c.o.pooling:c.o.tau+'/'+c.o.ci,c.o.correction,w].join(' ');(bad[key]=bad[key]||[]).push([+(+a).toPrecision(6),+b.toPrecision(6)]);}};
+for(const c of C){const A=MA.analyse(c.rows,{type:c.type,...c.o,pooling:c.o.pooling||'Inverse'}),a=A.all,T=1e-3; if(!a){bad['null '+c.type]=1;continue}
+ f(c,'k',a.k,c.k,0);f(c,'mu',a.mu,c.mu,T);f(c,'se',a.se,c.se,T);f(c,'lo',a.lo,c.lo,T);f(c,'hi',a.hi,c.hi,T);f(c,'p',a.p,c.p,T);if(c.o.pooling!='MH')f(c,'tau2',a.tau2,c.tau2,T);f(c,'Q',a.Q,c.Q,T);f(c,'I2',a.I2,c.I2,T);
+ if(c.pi)c.pi.forEach((x,i)=>f(c,'pi',a.pi?a.pi[i]:NaN,x,T)); c.w.forEach((x,i)=>f(c,'w',a.weights[i],x,T)); c.slo.forEach((x,i)=>{if(A.es[i]){f(c,'slo',A.es[i].lo,x,T);f(c,'shi',A.es[i].hi,c.shi[i],T)}});
+ if(c.Qb!=null&&A.between)f(c,'Qb',A.between.Q,c.Qb,2e-3); if(c.sub&&A.groups)[].concat(c.sub).forEach((x,i)=>A.groups[i].fit&&f(c,'sub',A.groups[i].fit.mu,x,T));
+ const e=MA.egger(A); if(e&&c.o.pooling!='Peto')f(c,'egger',e.p,c.egger,T); if(c.slope!=null){const r=MA.regress(A,'year'); f(c,'slope',r?r.slope:NaN,c.slope,T);f(c,'slopep',r?r.p:NaN,c.slopep,5e-3)}}
+console.log(C.length,'datasets',n,'comparisons',Object.values(bad).reduce((a,b)=>a+(b.length||1),0),'mismatches');for(const k of Object.keys(bad).slice(0,60))console.log(k,JSON.stringify(bad[k].slice?bad[k].slice(0,2):1));
