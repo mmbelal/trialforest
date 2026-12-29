@@ -104,7 +104,8 @@ model_args <- function(type, o) {
   lg <- o$measure %in% ratio_measures
   switch(type,
     binary = c(list(fun = "metabin", event.e = quote(events_e), n.e = quote(n_e),
-      event.c = quote(events_c), n.c = quote(n_c), method = o$pooling), incr),
+      event.c = quote(events_c), n.c = quote(n_c), method = o$pooling),
+      if (o$pooling == "MH") list(MH.exact = FALSE), incr), # meta 9 changed this default
     continuous = list(fun = "metacont", n.e = quote(n_e), mean.e = quote(mean_e), sd.e = quote(sd_e),
       n.c = quote(n_c), mean.c = quote(mean_c), sd.c = quote(sd_c)),
     rate = c(list(fun = "metainc", event.e = quote(events_e), time.e = quote(time_e),
@@ -116,6 +117,16 @@ model_args <- function(type, o) {
     proportion = c(list(fun = "metaprop", event = quote(events), n = quote(n), method = "Inverse", pscale = 100), incr),
     correlation = list(fun = "metacor", cor = quote(r), n = quote(n)),
     mean = list(fun = "metamean", n = quote(n), mean = quote(mean), sd = quote(sd)))
+}
+
+# Version 9 of meta changed its default plot layout and some defaults. These helpers keep results and plots the same.
+meta9 <- function() utils::packageVersion("meta") >= "9.0-0"
+with_meta8 <- function(expr) {
+  if (meta9()) {
+    old <- meta::settings.meta("meta8")
+    on.exit(meta::settings.meta(old))
+  }
+  force(expr)
 }
 
 info <- function(m) attr(m, "ma")
@@ -231,7 +242,9 @@ meta_regression <- function(m, covariate) {
   used <- !is.na(m0$TE) & is.finite(m0$seTE)
   if (length(unique(s[[covariate]][used])) < 2) stop("The covariate has the same value in every study.", call. = FALSE)
   if (sum(used) < 3) stop("At least 3 studies are needed.", call. = FALSE)
-  mr <- meta::metareg(m0, stats::as.formula(paste0("~ `", covariate, "`")), hakn = info(m)$options$ci == "HK")
+  hk <- info(m)$options$ci == "HK"
+  ci <- if (meta9()) list(method.random.ci = if (hk) "HK" else "classic") else list(hakn = hk)
+  mr <- do.call(meta::metareg, c(list(m0, stats::as.formula(paste0("~ `", covariate, "`"))), ci))
   f <- if (m$sm %in% ratio_measures) exp else identity
   tab <- data.frame(term = gsub("`", "", rownames(mr$beta)), coefficient = f(as.vector(mr$beta)),
     lower = f(mr$ci.lb), upper = f(mr$ci.ub), p = mr$pval, row.names = NULL)

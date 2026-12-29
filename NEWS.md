@@ -1,3 +1,8 @@
+# trialforest 0.4.3
+
+* Works with version 9 of the R package meta, which changed its default forest plot layout and its handling of zero events in Mantel-Haenszel analyses. Plots, pooled results and exported R scripts are the same with meta 8 and meta 9.
+* Fixed: leave-one-out and cumulative plots could stop with an error in meta 9.
+
 # trialforest 0.4.2
 
 * Web page: invented examples now give way to empty tables once you open or type your own data; the Example button brings them back on any page.

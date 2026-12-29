@@ -6,8 +6,8 @@ const inv = (m, w) => ({ est: MA.back(m, w.mu), lo: MA.back(m, w.lo), hi: MA.bac
 const svg = (w, h, body, label) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${Math.round(w)}" height="${Math.round(h)}" font-family='${LK.font}' role="img" aria-label="${esc(label)}"><rect width="100%" height="100%" fill="#fff"/>${body}</svg>`;
 const rq = v => typeof v === 'number' ? (Number.isFinite(v) ? String(v) : 'NA') : v == null || v === '' ? 'NA' : JSON.stringify(String(v));
 const rframe = (rows, cols) => 'd <- data.frame(\n' + cols.map(c => `  ${c} = c(${rows.map(r => rq(r[c])).join(', ')})`).join(',\n') + ')';
-const HEADR = pk => `# Written by the Trialforest web application 0.4.2. Needs: install.packages(${pk})`;
-const TAIL = ' Analyses and figures were produced with the Trialforest web application (version 0.4.2; Belal and Mohamed, 2026).';
+const HEADR = pk => `# Written by the Trialforest web application 0.4.3. Needs: install.packages(${pk})`;
+const TAIL = ' Analyses and figures were produced with the Trialforest web application (version 0.4.3; Belal and Mohamed, 2026).';
 const RATIO = [['OR', 'Odds ratio'], ['RR', 'Risk ratio'], ['RD', 'Risk difference']];
 const REPORTED = [['HR', 'Hazard ratio'], ['OR', 'Odds ratio'], ['RR', 'Risk ratio'], ['IRR', 'Incidence rate ratio'], ['MD', 'Mean difference'], ['SMD', 'Standardised mean difference'], ['RD', 'Risk difference']];
 const fromCI = (r, m) => { const f = MA.isRatio(m) ? Math.log : x => x; return { y: f(r.estimate), v: ((f(r.upper) - f(r.lower)) / (2 * MA.Z)) ** 2 }; };

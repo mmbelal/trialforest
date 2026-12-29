@@ -97,7 +97,7 @@ forest_args <- function(m, style) {
     correlation = list(c("studlab", "n"), c("Study", "Total")),
     mean = list(c("studlab", "mean", "sd", "n"), c("Study", "Mean", "SD", "Total")))
   rnd <- o$model != "common"; com <- o$model != "random"
-  a <- list(leftcols = left[[1]], leftlabs = left[[2]])
+  a <- list(leftcols = left[[1]], leftlabs = left[[2]], main = "")
   if (i$type %in% c("binary", "continuous", "rate")) a <- c(a, list(label.e = style$intervention, label.c = style$control))
   if (i$type %in% c("continuous", "mean")) {
     a$digits.mean <- n_dec(unlist(d[intersect(c("mean_e", "mean_c", "mean"), names(d))]))
@@ -154,7 +154,7 @@ draw_forest <- function(m, style = forest_style()) {
   f <- function(m, d) NULL
   body(f) <- as.call(c(as.name("forest"), quote(m), forest_args(m, style)))
   environment(f) <- asNamespace("meta")
-  f(m, info(m)$d)
+  with_meta8(f(m, info(m)$d))
   invisible(NULL)
 }
 
@@ -203,7 +203,7 @@ save_plot <- function(m, file, kind = c("forest", "funnel", "leave_one_out", "cu
   pooled <- if (info(m)$options$model == "common") "common" else "random"
   # Funnel and drapery plots keep transformed scales
   eff <- switch(m$sm, PLOGIT = "Logit-transformed proportion", ZCOR = "Fisher's z", measure_names[[m$sm]])
-  switch(kind,
+  with_meta8(switch(kind,
     funnel = {
       cc <- c("grey75", "grey87", "grey95")
       if (m$sm %in% single_arm) meta::funnel(m0, col = style$square, bg = style$square, pch = 21, xlab = eff)
@@ -220,6 +220,8 @@ save_plot <- function(m, file, kind = c("forest", "funnel", "leave_one_out", "cu
       x <- if (kind == "leave_one_out") meta::metainf(m0, pooled = pooled)
            else if (is.null(yr) || anyNA(num(yr))) meta::metacum(m0, pooled = pooled)
            else meta::metacum(m0, pooled = pooled, sortvar = num(yr))
+      # meta 9.0 can stop on p-values below 0.0001 here. This plot does not show them, so they are raised to 0.0001.
+      for (p in intersect(c("pval", "pval.pooled"), names(x))) x[[p]] <- pmax(x[[p]], 1e-4)
       a <- look(m0, style)
       if (m$sm %in% c("PLOGIT", "PRAW")) {
         # These plots have no percentage scale, so show proportions
@@ -229,7 +231,7 @@ save_plot <- function(m, file, kind = c("forest", "funnel", "leave_one_out", "cu
       if (m$sm %in% c("PLOGIT", "PRAW", "RD")) a$digits <- 3
       a$squaresize <- 0.5
       a$col.square <- a$col.square.lines <- NULL
-      do.call(meta::forest, c(list(x), a, list(leftcols = "studlab", leftlabs = "Study", rightcols = c("effect", "ci"), rightlabs = c(if (m$sm %in% names(short_names)) short_names[[m$sm]] else m$sm, "95% CI"),
+      do.call(meta::forest, c(list(x), a, list(main = "", leftcols = "studlab", leftlabs = "Study", rightcols = c("effect", "ci"), rightlabs = c(if (m$sm %in% names(short_names)) short_names[[m$sm]] else m$sm, "95% CI"),
         col.bg = style$square, col.border = style$square, col.diamond = style$diamond, col.diamond.lines = style$diamond, col = style$square)))
     },
     baujat = { meta::baujat(m0, col = style$square, bg = style$square, pch = 21); graphics::title(m$title, cex.main = 1.1) },
@@ -241,6 +243,6 @@ save_plot <- function(m, file, kind = c("forest", "funnel", "leave_one_out", "cu
       lim <- if (is.numeric(z)) range(z) + c(-0.25, 0.05) * diff(range(z))
       meta::bubble(mr, studlab = TRUE, cex.studlab = 0.7, xlim = lim, offset = 0.8,
                             ylab = if (m$sm %in% c("PLOGIT", "PRAW")) "Proportion (%)" else measure_names[[m$sm]], col.line = style$diamond, bg = "#1F5A9A80", col = style$square,
-                            xlab = covariate); graphics::title(m$title, cex.main = 1.1) })
+                            xlab = covariate); graphics::title(m$title, cex.main = 1.1) }))
   invisible(file)
 }

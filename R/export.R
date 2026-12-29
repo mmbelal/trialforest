@@ -25,7 +25,7 @@ r_script <- function(m, style = forest_style(), file = "forest_plot.png") {
   paste(c(
     paste0("# ", gsub("[\r\n]+", " ", m$title)),
     paste0("# Written by trialforest ", utils::packageVersion("trialforest"), " (R ", getRversion(), ", meta ", utils::packageVersion("meta"), ")"),
-    "library(meta)", "",
+    "library(meta)", 'if (packageVersion("meta") >= "9.0-0") settings.meta("meta8")  # keeps this plot style in newer versions', "",
     paste0("d <- data.frame(check.names = FALSE,\n", paste(cols, collapse = ",\n"), ")"),
     if (!is.null(d$pop)) "d$pop <- factor(d$pop, levels = unique(d$pop))",
     if (i$type == "binary") c('d$pe <- sprintf("%.1f", 100 * d$events_e / d$n_e)', 'd$pc <- sprintf("%.1f", 100 * d$events_c / d$n_c)'),
