@@ -1,5 +1,7 @@
 # trialforest
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25790529.svg)](https://doi.org/10.5281/zenodo.25790529)
+
 **[Open Trialforest in your browser](https://mmbelal.github.io/trialforest/)** (nothing to install)
 
 One spreadsheet of study data in; a consistent set of meta-analyses and forest plots out, each with the R code and methods paragraph that go with it.
@@ -75,7 +77,7 @@ The web page has its own calculation code (`docs/engine.js`). `tools/` holds the
 
 ## Citation
 
-Belal MM, Mohamed HM. trialforest: consistent, reproducible forest plots and meta-analyses. Version 1.0.0. 2026. https://mmbelal.github.io/trialforest/
+Belal MM, Mohamed HM. trialforest: consistent, reproducible forest plots and meta-analyses. Version 1.0.0. Zenodo; 2026. https://doi.org/10.5281/zenodo.25790529
 
 Please also cite `meta`: Balduzzi S, Rücker G, Schwarzer G. How to perform a meta-analysis with R: a practical tutorial. Evid Based Ment Health. 2019;22:153-160.
 

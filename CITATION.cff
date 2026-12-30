@@ -3,7 +3,8 @@ message: "If you use this software, please cite it as below, and also cite the R
 title: "trialforest: consistent, reproducible forest plots and meta-analyses"
 type: software
 version: 1.0.0
-date-released: 2026-12-29
+date-released: 2026-12-30
+doi: 10.5281/zenodo.25790529
 license: GPL-3.0-only
 repository-code: "https://github.com/mmbelal/trialforest"
 url: "https://mmbelal.github.io/trialforest/"
