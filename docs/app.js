@@ -19,7 +19,7 @@ function examples() {
     make('All-cause death', 'generic', 'HR', 'study estimate lower upper pop year', [[0.82, 0.65, 1.03, 'Low risk', 2013], [0.91, 0.75, 1.1, 'Low risk', 2016], [1.05, 0.8, 1.38, 'Low risk', 2018], [0.74, 0.58, 0.94, 'High risk', 2020], [0.88, 0.7, 1.11, 'High risk', 2022], [0.79, 0.6, 1.04, 'High risk', 2024]].map((r, i) => [T(i), ...r])),
     make('Prevalence of AF', 'proportion', 'PLOGIT', 'study events n year mean_age', [[12, 240, 2010, 61], [30, 410, 2012, 64], [8, 150, 2013, 60], [55, 620, 2015, 67], [21, 300, 2016, 65], [40, 380, 2018, 70], [17, 260, 2019, 63], [62, 540, 2020, 71], [9, 130, 2021, 64], [48, 450, 2022, 69], [33, 350, 2024, 68]].map((r, i) => [T(i), ...r]), ['mean_age'])] };
 }
-function defaults() { return { model: 'random', ci: 'Wald', tau: 'REML', correction: 'only0', sort: 'name', axis: 'house', int: 'DOAC', ctl: 'Control', prediction: true, subgroups: true, tau2: false, hetci: false }; }
+function defaults() { return { model: 'random', ci: 'Wald', tau: 'REML', correction: 'only0', sort: 'name', axis: 'house', int: 'Intervention', ctl: 'Control', prediction: true, subgroups: true, tau2: false, hetci: false }; }
 const blank = () => ({ name: 'New outcome', type: 'binary', measure: 'RR', extra: [], higher: false, rows: Array.from({ length: 5 }, () => ({ study: '' })) });
 const cur = () => S.outcomes[S.cur];
 
